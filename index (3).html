@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muhammad Edu Ziyo — Mantiq asoslari</title>
+<meta name="claude:search" content="Mantiq asoslari bo‘yicha o‘zbekcha interaktiv dars. 16 ta mavzu, mantiq laboratoriyasi, rostlik jadvali generatori, sxema konstruktori, ikkita 20 savolli test va amaliy topshiriqlar. Qorong‘i neon dizayn, telefonda ishlaydi.">
+<meta name="theme-color" content="#0a0e1f">
+<style>:root{--bg:#0a0e1f;--bg2:#121835;--tx:#e8ecff;--mu:#8e98c9;--c1:#2ef2c8;--c2:#ff4fa3;--c3:#7a5cff;--ok:#2ef2c8;--no:#ff5d73;--ln:#252d57;color-scheme:dark}
+:root[data-t=light]{--bg:#f2f4ff;--bg2:#fff;--tx:#141a3a;--mu:#56608f;--c1:#00a98a;--c2:#d6247f;--c3:#5a3fe0;--ok:#00a98a;--no:#d6304a;--ln:#d5daf2;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--ln)}
+.brand{color:var(--c1);white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{padding:6px 10px;border-radius:8px;color:var(--mu);text-decoration:none;white-space:nowrap;font-size:14px}
+nav a:hover{color:var(--tx);background:var(--ln)}
+main{max-width:1100px;margin:auto;padding:0 16px}
+section{padding:36px 0}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:0 0 12px;background:linear-gradient(90deg,var(--c1),var(--c3),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin:0 0 6px}h3{margin:18px 0 8px}
+.sub{color:var(--mu);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;min-height:70vh}
+.scene{perspective:700px;display:grid;place-items:center;height:260px}
+.cube{width:130px;height:130px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;border:2px solid var(--c1);color:var(--c1);background:rgba(46,242,200,.08);box-shadow:0 0 18px rgba(46,242,200,.35),inset 0 0 18px rgba(46,242,200,.2)}
+.cube span:nth-child(1){transform:translateZ(65px)}.cube span:nth-child(2){transform:rotateY(90deg) translateZ(65px);border-color:var(--c2);color:var(--c2)}
+.cube span:nth-child(3){transform:rotateY(180deg) translateZ(65px)}.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(65px);border-color:var(--c2);color:var(--c2)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(65px);border-color:var(--c3);color:var(--c3)}.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(65px);border-color:var(--c3);color:var(--c3)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.btn,.ghost,.tg,.opt,select,input{font:inherit;color:var(--tx)}
+.btn{background:linear-gradient(90deg,var(--c1),var(--c3));color:#04101a;border:0;padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost{background:transparent;border:1px solid var(--ln);padding:8px 14px;border-radius:10px;cursor:pointer}
+.ghost.on{border-color:var(--c1);color:var(--c1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card,.panel{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.card{transition:transform .15s,box-shadow .2s;transform-style:preserve-3d}
+.card:hover{box-shadow:0 0 22px rgba(122,92,255,.35)}
+.card.done{border-color:var(--c1)}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:6px 0;color:var(--mu);font-size:14px}
+.card code,.ex{display:block;background:var(--bg);border-left:3px solid var(--c3);padding:6px 10px;border-radius:6px;font-size:13px;margin:6px 0;color:var(--tx)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.tg{width:48px;height:42px;border-radius:10px;border:2px solid var(--no);background:transparent;font-weight:800;font-size:18px;cursor:pointer;transition:.2s}
+.tg.on{border-color:var(--ok);color:var(--ok);box-shadow:0 0 14px var(--ok)}
+.lamp{width:38px;height:38px;border-radius:50%;background:var(--ln);transition:.3s}
+.lamp.on{background:var(--ok);box-shadow:0 0 22px var(--ok)}
+.wire{flex:1;height:4px;min-width:20px;background:var(--ln);border-radius:4px;transition:.3s}.wire.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--ln);padding:6px 10px;text-align:center;font-size:14px}
+th{background:var(--bg)}
+.t1{color:var(--ok);font-weight:700}.t0{color:var(--no)}
+.bar{height:8px;background:var(--ln);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .5s}
+.bar.big{margin-top:20px;max-width:360px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px;border:1px solid var(--ln);background:transparent;cursor:pointer}
+.opt:hover{border-color:var(--c3)}
+.opt.ok{border-color:var(--ok);background:rgba(46,242,200,.15);animation:pop .4s}
+.opt.bad{border-color:var(--no);background:rgba(255,93,115,.15)}
+@keyframes pop{50%{transform:scale(1.03)}}
+.exp{padding:10px;border-radius:10px;background:var(--bg);margin:8px 0}
+input,select{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.out{font-size:20px;margin:12px 0;font-weight:700}
+.net{position:fixed;bottom:12px;left:50%;transform:translate(-50%,120px);background:var(--c2);color:#fff;padding:8px 16px;border-radius:20px;z-index:50;transition:.3s;font-size:14px}
+.net.show{transform:translate(-50%,0)}
+.upd{position:fixed;top:60px;right:12px;z-index:50;background:var(--c3);color:#fff;padding:8px 12px;border-radius:12px}
+footer{text-align:center;color:var(--mu);padding:30px 0}
+:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.brand{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.top{top:env(safe-area-inset-top,0px)}
+</style>
+</head>
+<body>
+<div id="net" class="net">Offline rejim: darslar kompyuteringizdan ishlamoqda</div>
+<div id="upd" class="upd" hidden>Yangi versiya tayyor. <button id="updBtn">Yangilash</button></div>
+<header class="top">
+  <b class="brand">Muhammad Edu Ziyo</b>
+  <nav id="nav">
+    <a href="#dars">Darslar</a><a href="#lab">Laboratoriya</a><a href="#jadval">Jadval</a><a href="#sxema">Sxema</a><a href="#hayot">Hayot</a><a href="#test">Test</a><a href="#amaliy">Topshiriq</a><a href="#natija">Natija</a>
+  </nav>
+  <button id="theme" class="ghost" aria-label="Mavzuni almashtirish">Kun/Tun</button>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Mantiq asoslari</h1>
+    <p>Mulohazadan mantiqiy sxemagacha: 16 ta mavzu, jonli laboratoriya, 2 ta test (20 + 20 savol). Hammasi bepul va internetsiz ishlaydi.</p>
+    <a class="btn" href="#dars">Darsni boshlash</a>
+    <div class="bar big"><i id="heroBar"></i></div><small id="heroTxt"></small>
+  </div>
+  <div class="scene"><div class="cube" id="cube">
+    <span>AND</span><span>OR</span><span>NOT</span><span>XOR</span><span>NAND</span><span>NOR</span></div></div>
+</section>
+
+<section id="dars"><h2>Darslar</h2><div id="lessons" class="grid"></div></section>
+
+<section id="lab"><h2>Mantiq laboratoriyasi</h2>
+  <p class="sub">Kirish tugmalarini bosing: 0 va 1 almashadi, lampa natijani ko‘rsatadi.</p>
+  <div id="gates" class="grid"></div></section>
+
+<section id="jadval"><h2>Rostlik jadvali generatori</h2>
+  <div class="panel">
+    <div class="row"><span>A:</span><button class="tg" id="tA">0</button><span>B:</span><button class="tg" id="tB">0</button></div>
+    <div class="scroll"><table id="ttCur"></table></div>
+    <h3>To‘liq jadval (barcha A, B)</h3>
+    <div class="scroll"><table id="ttAll"></table></div>
+  </div></section>
+
+<section id="sxema"><h2>Sxema konstruktori</h2>
+  <p class="sub">Kirishlar: A, B, C. Element qo‘shing, har biriga tur va ikki kirishni tanlang. Oxirgi element chiqish bo‘ladi.</p>
+  <div class="panel">
+    <div class="row" id="cIn"></div>
+    <div id="cNodes"></div>
+    <div class="row"><button class="btn" id="cAdd">Element qo‘shish</button><button class="ghost" id="cReset">Qayta boshlash</button></div>
+    <div id="cOut" class="out"></div>
+    <div class="scroll"><table id="cTT"></table></div>
+  </div></section>
+
+<section id="hayot"><h2>Hayotiy misollar</h2><div id="life" class="grid"></div></section>
+
+<section id="test"><h2>Interaktiv test</h2><div class="row" id="qsel"></div><div class="panel" id="quiz"></div></section>
+
+<section id="amaliy"><h2>Amaliy topshiriqlar</h2>
+  <div class="panel"><div class="row" id="lvls"></div><div id="task"></div></div></section>
+
+<section id="natija"><h2>Mening natijalarim</h2>
+  <div class="panel" id="stats"></div>
+  <button class="ghost" id="wipe">Barcha natijani o‘chirish</button></section>
+</main>
+<footer>Muhammad Edu Ziyo · Mantiq asoslari · bepul va offline</footer>
+<script>'use strict';
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
+const OPS={
+ NOT:{n:'Inkor (NOT)',s:'¬A',f:(a)=>+!a,u:1},
+ AND:{n:'Konyunksiya (AND)',s:'A ∧ B',f:(a,b)=>+(a&&b)},
+ OR:{n:'Dizyunksiya (OR)',s:'A ∨ B',f:(a,b)=>+(a||b)},
+ XOR:{n:'XOR',s:'A ⊕ B',f:(a,b)=>+(a!==b)},
+ NAND:{n:'NAND',s:'¬(A ∧ B)',f:(a,b)=>+!(a&&b)},
+ NOR:{n:'NOR',s:'¬(A ∨ B)',f:(a,b)=>+!(a||b)},
+ IMP:{n:'Implikatsiya (A ⇒ B)',s:'A ⇒ B',f:(a,b)=>+(!a||b)},
+ EQV:{n:'Ekvivalensiya (A ⇔ B)',s:'A ⇔ B',f:(a,b)=>+(a===b)}
+};
+/* ---------- saqlash ---------- */
+let S={done:[],quiz:{best:0,last:0,tries:0,wrong:[]},quiz2:{best:0,last:0,tries:0,wrong:[]},tasks:[]};
+try{const r=JSON.parse(localStorage.getItem('mantiq')||'null');if(r)S=Object.assign(S,r);}catch(e){}
+const save=()=>{try{localStorage.setItem('mantiq',JSON.stringify(S));}catch(e){}};
+/* ---------- mavzu ---------- */
+const root=document.documentElement;
+try{root.dataset.t=localStorage.getItem('mt')||'dark';}catch(e){}
+$('#theme').onclick=()=>{root.dataset.t=root.dataset.t==='dark'?'light':'dark';try{localStorage.setItem('mt',root.dataset.t);}catch(e){}};
+/* ---------- darslar ---------- */
+const L=[
+['Mantiq nima?','Mantiq — to‘g‘ri fikrlash qonunlari haqidagi fan. Kompyuterlar ham faqat mantiq bilan ishlaydi: har bir qaror rost yoki yolg‘on bo‘ladi.','Agar yomg‘ir yog‘sa, ko‘cha ho‘l bo‘ladi.'],
+['Mulohaza tushunchasi','Mulohaza — rost yoki yolg‘on deb baholash mumkin bo‘lgan darak gap. Savol va undov gaplar mulohaza emas.','«37 — tub son» mulohaza. «Soat necha bo‘ldi?» mulohaza emas.'],
+['Rost va yolg‘on mulohazalar','Rost mulohaza 1, yolg‘on mulohaza 0 bilan belgilanadi.','«2+2=4» → 1;  «1 KB = 1000 bayt» → 0 (to‘g‘risi 1024).'],
+['Mantiqiy o‘zgaruvchilar','Mulohazani A, B, C kabi harf bilan belgilaymiz. Harf faqat 0 yoki 1 qiymat oladi.','A = «64 = 2⁶» → A = 1'],
+['Inkor — NOT','Inkor qiymatni teskarisiga aylantiradi: ¬1=0, ¬0=1. Shart inkori: ¬(X<7) ≡ X≥7.','¬(X<7) ≡ X ≥ 7'],
+['Konyunksiya — AND','«va» bog‘lovchisi. Natija faqat ikkala qiymat 1 bo‘lsa 1.','1∧1=1; 1∧0=0; 0∧1=0; 0∧0=0'],
+['Dizyunksiya — OR','«yoki» bog‘lovchisi. Kamida bittasi 1 bo‘lsa natija 1.','1∨0=1; 0∨0=0'],
+['Implikatsiya','«Agar A bo‘lsa, B bo‘ladi». A⇒B faqat A=1, B=0 bo‘lganda yolg‘on. Teng: ¬A ∨ B.','1⇒0=0; qolgan uchala holatda 1'],
+['Ekvivalensiya','A⇔B qiymatlar bir xil bo‘lganda rost: 00→1, 11→1, 01→0, 10→0.','A⇔B ≡ (A⇒B)∧(B⇒A)'],
+['XOR, NAND, NOR','XOR — qiymatlar har xil bo‘lsa 1. NAND = ¬(A∧B). NOR = ¬(A∨B).','XOR: 0,1,1,0;  NAND: 1,1,1,0;  NOR: 1,0,0,0'],
+['Amallar ustuvorligi','Tartib: 1) qavs, 2) ¬, 3) ∧, 4) ∨, 5) ⇒, 6) ⇔. Shuning uchun A∨B∧¬C = A∨(B∧¬C).','A∨B∧¬C = A ∨ (B ∧ (¬C))'],
+['Rostlik jadvallari','Jadval o‘zgaruvchilarning barcha kombinatsiyalarida ifoda qiymatini ko‘rsatadi. n ta o‘zgaruvchida 2ⁿ qator bo‘ladi.','3 o‘zgaruvchi → 8 qator'],
+['Mantiqiy ifodalar','Ifoda — o‘zgaruvchilar, amallar va qavslardan iborat yozuv. Qiymat ichkaridan tashqariga hisoblanadi.','A=0,B=1,C=1: ¬A∧B∨C = (1∧1)∨1 = 1'],
+['Ifodalarni soddalashtirish','Qonunlar: A∧1=A, A∨0=A, A∧¬A=0, A∨¬A=1, A∨A∧B=A, De Morgan: ¬(A∧B)=¬A∨¬B.','(A⇒B)∨(B⇒A) ≡ 1 (doim rost)'],
+['Mantiqiy sxemalar','Sxemada AND, OR, NOT elementlari simlar bilan ulanadi. Sxema ifodaga, ifoda sxemaga mos keladi.','F = (A∧B)∨¬C — AND, NOT va OR dan iborat'],
+['Hayotiy masalalar','Shartlarni mantiqiy ifodaga o‘giring: «Ism unli bilan boshlansa yoki oxiri undosh bo‘lib, “o” harfi bo‘lmasa».','Sardor: S undosh, oxiri r undosh, lekin «o» bor → yolg‘on']
+];
+const prog=()=>{const p=Math.round(S.done.length/16*100);$('#heroBar').style.width=p+'%';$('#heroTxt').textContent=`O‘tilgan mavzular: ${S.done.length}/16 (${p}%)`;return p;};
+L.forEach((l,i)=>{
+ const c=el('div','card'+(S.done.includes(i)?' done':''),`<h3>${i+1}. ${l[0]}</h3><p>${l[1]}</p><code>${l[2]}</code>`);
+ const b=el('button','ghost'+(S.done.includes(i)?' on':''),S.done.includes(i)?'O‘tildi ✓':'O‘tdim deb belgilash');
+ b.onclick=()=>{const k=S.done.indexOf(i);if(k<0)S.done.push(i);else S.done.splice(k,1);save();c.classList.toggle('done');b.classList.toggle('on');b.textContent=k<0?'O‘tildi ✓':'O‘tdim deb belgilash';prog();stats();};
+ c.append(b);
+ c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*8}deg)`;};
+ c.onmouseleave=()=>c.style.transform='';
+ $('#lessons').append(c);
+});
+/* ---------- laboratoriya ---------- */
+function mkTg(v,cb){const b=el('button','tg'+(v?' on':''),v);b.onclick=()=>{v=+!v;b.textContent=v;b.classList.toggle('on',!!v);cb(v);};return b;}
+Object.keys(OPS).filter(k=>['NOT','AND','OR','XOR','NAND','NOR'].includes(k)).forEach(k=>{
+ const o=OPS[k];let a=0,b=0;
+ const c=el('div','card',`<h3>${o.n}</h3><p>${o.s}</p>`);
+ const row=el('div','row'),w=el('div','wire'),lamp=el('div','lamp');
+ const calc=()=>{const r=o.f(a,b);lamp.classList.toggle('on',!!r);w.classList.toggle('on',!!r);res.textContent='Natija: '+r;};
+ const res=el('p','out');
+ row.append(mkTg(0,v=>{a=v;calc();}));
+ if(!o.u)row.append(mkTg(0,v=>{b=v;calc();}));
+ row.append(w,lamp);c.append(row,res);calc();$('#gates').append(c);
+});
+/* ---------- jadval ---------- */
+let tA=0,tB=0;
+function cell(v){return `<td class="t${v}">${v}</td>`;}
+function drawCur(){
+ const k=Object.keys(OPS);
+ $('#ttCur').innerHTML='<tr><th>A</th><th>B</th>'+k.map(x=>`<th>${x}</th>`).join('')+'</tr><tr><td>'+tA+'</td><td>'+tB+'</td>'+k.map(x=>cell(OPS[x].f(tA,tB))).join('')+'</tr>';
+ $('#ttCur').insertAdjacentHTML('beforeend','<tr><td colspan="10" style="text-align:left;color:var(--mu)">NOT — A uchun hisoblangan (¬A). Qolganlari A va B uchun.</td></tr>');
+}
+$('#tA').onclick=e=>{tA=+!tA;e.target.textContent=tA;e.target.classList.toggle('on',!!tA);drawCur();};
+$('#tB').onclick=e=>{tB=+!tB;e.target.textContent=tB;e.target.classList.toggle('on',!!tB);drawCur();};
+drawCur();
+(function(){const k=Object.keys(OPS);let h='<tr><th>A</th><th>B</th>'+k.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+ [[0,0],[0,1],[1,0],[1,1]].forEach(([a,b])=>h+=`<tr><td>${a}</td><td>${b}</td>`+k.map(x=>cell(OPS[x].f(a,b))).join('')+'</tr>');$('#ttAll').innerHTML=h;})();
+/* ---------- sxema konstruktori ---------- */
+let nodes=[],inp={A:0,B:0,C:0};
+const GT=['AND','OR','NOT','NAND','NOR','XOR'];
+function evalC(v){const val={...v};nodes.forEach((n,i)=>{const a=val[n.a],b=val[n.b];val['G'+(i+1)]=OPS[n.t].f(a,OPS[n.t].u?0:b);});return nodes.length?val['G'+nodes.length]:null;}
+function drawC(){
+ $('#cIn').innerHTML='';
+ ['A','B','C'].forEach(k=>{$('#cIn').append(el('span','',k+':'),mkTg(inp[k],v=>{inp[k]=v;drawC();}));});
+ const box=$('#cNodes');box.innerHTML='';
+ nodes.forEach((n,i)=>{
+  const src=['A','B','C',...nodes.slice(0,i).map((_,j)=>'G'+(j+1))];
+  const r=el('div','row');
+  const sel=(val,cb)=>{const s=el('select','',src.map(x=>`<option ${x===val?'selected':''}>${x}</option>`).join(''));s.onchange=()=>{cb(s.value);drawC();};return s;};
+  const t=el('select','',GT.map(x=>`<option ${x===n.t?'selected':''}>${x}</option>`).join(''));t.onchange=()=>{n.t=t.value;drawC();};
+  r.append(el('b','','G'+(i+1)+' ='),t,sel(n.a,v=>n.a=v));
+  if(!OPS[n.t].u)r.append(sel(n.b,v=>n.b=v));
+  r.append(el('span','',' → '+OPS[n.t].f(evalVal(i,'a'),OPS[n.t].u?0:evalVal(i,'b'))));
+  box.append(r);
+ });
+ function evalVal(i,w){const val={...inp};for(let j=0;j<i;j++){const m=nodes[j];val['G'+(j+1)]=OPS[m.t].f(val[m.a],OPS[m.t].u?0:val[m.b]);}return val[nodes[i][w]];}
+ const o=evalC(inp);
+ $('#cOut').innerHTML=o===null?'Element qo‘shing.':`Chiqish (G${nodes.length}) = <span class="t${o}">${o}</span> <span class="lamp ${o?'on':''}" style="display:inline-block;vertical-align:middle;width:22px;height:22px"></span>`;
+ let h='<tr><th>A</th><th>B</th><th>C</th><th>Chiqish</th></tr>';
+ if(nodes.length)for(let m=0;m<8;m++){const v={A:m>>2&1,B:m>>1&1,C:m&1};h+=`<tr><td>${v.A}</td><td>${v.B}</td><td>${v.C}</td>${cell(evalC(v))}</tr>`;}
+ $('#cTT').innerHTML=h;
+}
+$('#cAdd').onclick=()=>{if(nodes.length>=8)return;nodes.push({t:'AND',a:'A',b:'B'});drawC();};
+$('#cReset').onclick=()=>{nodes=[];inp={A:0,B:0,C:0};drawC();};
+drawC();
+/* ---------- hayotiy misollar ---------- */
+const LIFE=[
+['Kompyuter yoqilishi','Quvvat ulangan VA tugma bosilgan',['Elektr bor','Tugma bosildi'],(a,b)=>a&&b,'AND'],
+['Parol','Login to‘g‘ri VA parol to‘g‘ri',['Login to‘g‘ri','Parol to‘g‘ri'],(a,b)=>a&&b,'AND'],
+['Svetofor (piyoda o‘tishi)','Yashil chiroq YOKI mashinalar to‘xtagan',['Yashil','Mashinalar to‘xtagan'],(a,b)=>a||b,'OR'],
+['Elektr chirog‘i (ikki o‘chirgich)','Ikkala o‘chirgich holati har xil bo‘lsa yonadi',['1-o‘chirgich','2-o‘chirgich'],(a,b)=>+(a!==b),'XOR'],
+['Xavfsizlik tizimi','Eshik ochilgan VA tizim yoqilgan bo‘lsa signal',['Eshik ochiq','Tizim yoqilgan'],(a,b)=>a&&b,'AND'],
+['Ikki shart: qabul qilish','Imtihon topshirilgan VA (hujjat bor YOKI tavsiya bor)',['Imtihon','Hujjat','Tavsiya'],(a,b,c)=>a&&(b||c),'A∧(B∨C)']
+];
+LIFE.forEach(([t,d,names,f,tag])=>{
+ const v=names.map(()=>0);const c=el('div','card',`<h3>${t}</h3><p>${d}</p><p><b>${tag}</b></p>`);
+ const out=el('p','out');const upd=()=>{const r=+!!f(...v);out.innerHTML=`Natija: <span class="t${r}">${r?'Ha (1)':'Yo‘q (0)'}</span>`;};
+ names.forEach((n,i)=>{const r=el('div','row',`<span>${n}</span>`);r.append(mkTg(0,x=>{v[i]=x;upd();}));c.append(r);});
+ c.append(out);upd();$('#life').append(c);
+});
+/* ---------- test ---------- */
+const Q=[
+['Quyidagilardan qaysi biri mulohaza?',['«37 — tub son.»','«Soat necha bo‘ldi?»','«Darsga kech qolma!»','«Qanday chiroyli kun!»'],0,'Faqat darak gap rost yoki yolg‘on bo‘la oladi. 37 tub son — rost mulohaza.'],
+['A ⇔ B ifoda qaysi holatda rost?',['A=0, B=0','hech qachon','A=1, B=0','A=0, B=1'],0,'Ekvivalensiya qiymatlar bir xil bo‘lganda rost.'],
+['A=«64=2⁶», B=«1 KB=1000 bayt», C=«FF₁₆=255». (A∧¬B)⇒(C∧B) qiymati?',['0 (yolg‘on)','aniqlab bo‘lmaydi','1 (rost)','faqat C ga bog‘liq'],0,'A=1, B=0 (1 KB=1024), C=1. A∧¬B=1, C∧B=0. 1⇒0 = 0.'],
+['A=0, B=1, C=1 bo‘lsa, ¬A∧B∨C ⇒ A ifoda qiymati?',['1','0','A ga bog‘liq emas','aniqlab bo‘lmaydi'],1,'(¬A∧B)∨C = 1. 1⇒A(0) = 0.'],
+['A∨B∧¬C ifoda qaysi ifodaga teng (amallar tartibi bo‘yicha)?',['(A∨B)∧¬C','A∨(B∧¬C)','(A∨B)∧C','¬(A∨B∧C)'],1,'∧ ustuvorligi ∨ dan yuqori, shuning uchun B∧¬C birinchi hisoblanadi.'],
+['¬(X<7) ifoda qaysi shartga teng?',['X≤7','X≥7','X<7','X>7'],1,'«7 dan kichik emas» — X≥7.'],
+['not((X juft)→(X karrali 3 ga)) rost bo‘lishi uchun X qaysi qiymatni qabul qilishi kerak?',['18','9','15','20'],3,'Implikatsiya yolg‘on bo‘lishi kerak: X juft va 3 ga karrali emas → 20.'],
+['(A⇒B)∨(B⇒A) ifoda nechta to‘plamda rost?',['2','0','3','4'],3,'Ifoda doim rost (tavtologiya), 4 ta to‘plamning hammasida.'],
+['Qaysi ism (birinchi harf unli) ∨ ((oxirgi harf undosh) ∧ (ismda «o» yo‘q)) shartini qanoatlantirmaydi?',['Behruz','Rustam','Anvar','Sardor'],3,'Sardor: S undosh, oxiri undosh, lekin «o» bor → yolg‘on.'],
+['Qaysi davlat ((birinchi harf unli)∨(oxirgi harf unli)) ⇒ (nomda «r» bor) shartini qanoatlantiradi?',['Ispaniya','Italiya','Turkiya','Kanada'],2,'Turkiya: oxiri unli, «r» bor → 1⇒1 = 1. Boshqalarda «r» yo‘q.'],
+['A=«Monitor — kiritish qurilmasi», B=«1 bayt=8 bit», C=«1011₂=B₁₆», D=«Morze alifbosi — tekis kod». ¬(A∨D)∧(B⇒C)⇔D qiymati?',['aniqlab bo‘lmaydi','1','A ga bog‘liq emas','0'],3,'A=0, B=1, C=1, D=0. (1∧1)⇔0 = 0.'],
+['Jadval (X,Y,Z→F): (1,0,1)→0; (0,0,1)→1; (1,1,0)→1. F qaysi ifoda?',['X⇔Z','X∧¬Y∨Z','X⇒Y','¬X∨Z'],2,'X⇒Y: (1,0)→0, (0,0)→1, (1,1)→1. Moslik to‘liq.'],
+['Jadval (X,Y,Z→F): (0,1,0)→0; (1,1,0)→0; (0,0,0)→1; (1,0,1)→1. F qaysi ifoda?',['(X∨Y)⇒Z','X∨(Y⇒Z)','(X⇒Y)∧Z','X∧Y⇒Z'],0,'(X∨Y)⇒Z barcha to‘rt qatorga mos keladi.'],
+['(A⇒B)∧(B⇒C)∧(C⇒D) ifoda nechta to‘plamda rost?',['4','8','6','5'],3,'Qiymatlar 0 lardan keyin 1 lar bo‘lishi kerak: 0000, 0001, 0011, 0111, 1111 → 5 ta.'],
+['A⇒B ifoda qaysi holatda yolg‘on?',['A=0, B=1','A=1, B=0','A=0, B=0','A=1, B=1'],1,'Implikatsiya faqat 1⇒0 da yolg‘on.'],
+['¬(A∧B) ifoda qaysiga teng (De Morgan)?',['¬A∧¬B','¬A∨¬B','A∨B','A∧¬B'],1,'De Morgan: ¬(A∧B) = ¬A∨¬B.'],
+['A=1, B=1 bo‘lsa, A XOR B nimaga teng?',['1','0','aniqlab bo‘lmaydi','A ga teng'],1,'XOR qiymatlar har xil bo‘lsagina 1 beradi.'],
+['Jinsi=«E» and (Matem.>80 or Fizika>80) shartini nechta yozuv qanoatlantiradi? (Aliyev 85/70, Toshev 72/83, Rahimov 78/75, Qodirov 88/91 — E; Karimova, Nazarova — A)',['6','1','3','2'],2,'Aliyev, Toshev va Qodirov — 3 ta.'],
+['X ning qaysi qiymatida (X>4)∧¬(X>9) ⇒ (X juft) ifoda yolg‘on?',['8','11','3','7'],3,'Shart 5..9 oraliqda toq son bo‘lishi kerak: 7.'],
+['1 dan 20 gacha nechta butun X uchun (X karrali 4 ga)⇔(X juft) rost?',['20','10','15','5'],2,'Toqlar (10 ta) va 4 ga karralilar (5 ta): 15.']
+];
+const Q2=[
+['NOT(X>30) AND NOT(X<12) = False tenglikni qaysi ro‘yxatdagi barcha sonlar qanoatlantiradi?',['5, 31, 40, 100','12, 30','11, 12, 31','15, 20, 29'],0,'Ifoda 12≤X≤30 da rost. Yolg‘on bo‘lishi uchun X<12 yoki X>30 bo‘lishi kerak: 5, 31, 40, 100.'],
+['(X<25) AND NOT(X>40) = True tenglikni qanoatlantiradigan X ning eng katta butun qiymati?',['25','39','40','24'],3,'NOT(X>40) — X≤40; X<25 qat’iyroq. Eng katta butun son 24.'],
+['(X>9) OR NOT(X>8) = False tenglikni qanoatlantiradigan butun X ni toping.',['bunday X yo‘q','8','10','9'],3,'OR yolg‘on bo‘lishi uchun ikkalasi yolg‘on: X≤9 va X>8. Butun son: 9.'],
+['NOT(X≥40) AND (X<23) = False tenglikni qanoatlantiradigan ikki xonali sonlar nechta?',['76','13','87','77'],3,'Ifoda X<23 da rost. Ikki xonali 90 ta son, rost bo‘lganlari 10..22 (13 ta). Yolg‘on: 90−13=77.'],
+['(X>21) AND NOT(X — toq son) = True tenglikni qanoatlantiradigan X ning eng kichik qiymati?',['23','21','22','24'],2,'X>21 va X juft: eng kichigi 22.'],
+['not(x<5) and (x<18) rost bo‘ladigan eng kichik butun son?',['4','5','17','6'],1,'x≥5 va x<18. Eng kichigi 5.'],
+['NOT(X<15) AND NOT(X>30) AND NOT(X juft) rost bo‘ladigan butun sonlar nechta?',['8','9','7','16'],0,'15≤X≤30 oraliqdagi toq sonlar: 15, 17, …, 29 — 8 ta.'],
+['Sxema: A va B — YOKI elementiga; uning chiqishi va C — VA elementiga; VA ning chiqishi — EMAS elementiga. Qaysi kirishlarda (A, B, C) chiqish 1 bo‘ladi?',['(1, 1, 1)','(1, 0, 1)','(0, 0, 1)','(0, 1, 1)'],2,'Chiqish = ¬((A∨B)∧C). 1 bo‘lishi uchun (A∨B)∧C = 0. (0,0,1) da A∨B=0.'],
+['Sxema: A — EMAS elementiga; uning chiqishi va B — VA elementiga; VA ning chiqishi va C — YOKI elementiga. Sxema qaysi ifodani bajaradi?',['¬A ∧ B ∨ C','¬(A ∧ B) ∨ C','¬(A ∧ B ∨ C)','¬A ∧ (B ∨ C)'],0,'Avval ¬A, keyin ¬A∧B, oxirida (¬A∧B)∨C.'],
+['A — 520, B — 380, A | B — 700 sahifa. A & B so‘rovi nechta sahifa topadi?',['200','900','180','320'],0,'|A∩B| = 520 + 380 − 700 = 200.'],
+['(a<7) and (b<10) and not(b<0) and (b // a) = 2 shartini qanoatlantiradigan barcha butun (a, b) juftliklar uchun a₁+b₁+a₂+b₂+… yig‘indini toping.',['46','80','71','58'],2,'Juftliklar: (1,2), (2,4), (2,5), (3,6), (3,7), (3,8), (4,8), (4,9). Yig‘indi: 3+6+7+9+10+11+12+13 = 71. Manfiy a da b//a ≤ 0, mos kelmaydi.'],
+['Quyidagi ifodalardan qaysi biri aynan 5 ta to‘plamda (A, B, C) rost?',['A ∧ (B ∨ C)','A ∧ B ∨ C','¬(A ∧ B) ∧ C','¬A ∧ (B ∨ C)'],1,'(A∧B)∨C: C=1 da 4 ta, C=0 da faqat A=B=1 — 1 ta. Jami 5. Qolganlari 3 tadan.'],
+['Sxema: A va B — 1-YOKI ga; uning chiqishi va C — 2-YOKI ga; 2-YOKI chiqishi — EMAS ga. Chiqishda 0 bo‘ladigan nechta kirish to‘plami bor?',['3','8','7','1'],2,'Chiqish = ¬(A∨B∨C). U faqat (0,0,0) da 1. Qolgan 7 ta to‘plamda 0.'],
+['A=1, B=1, C=0. G1=VA(A,B); G2=EMAS(G1); G3=YOKI(G1,C); F=VA(G2,G3). F va G3?',['F=0, G3=0','F=0, G3=1','F=1, G3=1','F=1, G3=0'],1,'G1=1, G2=0, G3=1∨0=1, F=0∧1=0.'],
+['Sxema: A va B — YOKI ga; C — EMAS ga; YOKI va EMAS chiqishlari — VA ga. Rost yechimlar sonini ikkilikda yozing.',['110','11','101','100'],1,'(A∨B)∧¬C: C=0 va (A,B) uchun 3 ta variant. 3 = 11₂.'],
+['(X ∧ ¬Y ∨ Z) ⇒ Y ifoda nechta to‘plamda (X, Y, Z) rost?',['6','3','4','5'],3,'Rost: 000, 010, 011, 110, 111 — 5 ta. (001, 100, 101 da chap qism 1, Y=0.)'],
+['Toshkent&(Samarqand|Buxoro) — 520; Toshkent&Samarqand — 310; Toshkent&Samarqand&Buxoro — 90. Toshkent&Buxoro so‘rovi nechta sahifa topadi?',['400','210','120','300'],3,'520 = 310 + (T&B) − 90 → T&B = 300.'],
+['olma—600; nok—300; uzum—200; olma|nok|uzum—850; olma&nok—150; nok&uzum—0. olma&uzum = ?',['250','100','50','0'],1,'Uchala kesishma 0 (nok&uzum=0). 850 = 1100 − 150 − x − 0 → x = 100.'],
+['futbol|basketbol — 9000; basketbol — 4200; futbol&basketbol — 1500. futbol so‘rovi nechta sahifa topadi?',['3300','4800','6300','10500'],2,'futbol = 9000 − 4200 + 1500 = 6300.'],
+['not(x>55) and not(x — raqamlari bir xil son emas) rost bo‘ladigan eng katta ikki xonali son?',['55','44','99','54'],0,'x≤55 va raqamlari bir xil (11, 22, 33, 44, 55). Eng kattasi 55.']
+];
+let qset=1;const QQ=()=>qset===1?Q:Q2,qk=()=>qset===1?'quiz':'quiz2';
+let qi=0,sc=0,wr=[],qs=[];
+function startQuiz(list){qs=list;qi=0;sc=0;wr=[];showQ();}
+function showQ(){
+ const b=$('#quiz');
+ if(qi>=qs.length){
+  const p=Math.round(sc/qs.length*100);
+  if(qs.length===QQ().length){const z=S[qk()];z.last=p;z.best=Math.max(z.best,p);z.tries++;z.wrong=wr.slice();save();stats();}
+  b.innerHTML=`<h3>Natija: ${sc}/${qs.length} (${p}%)</h3><div class="bar"><i style="width:${p}%"></i></div>`;
+  const r=el('div','row');
+  const again=el('button','btn','Qayta ishlash');again.onclick=()=>startQuiz(QQ().map((_,i)=>i));r.append(again);
+  if(wr.length){const rv=el('button','ghost','Xatolarni ko‘rish ('+wr.length+')');rv.onclick=()=>startQuiz(wr.slice());r.append(rv);}
+  b.append(r);return;
+ }
+ const q=QQ()[qs[qi]];
+ b.innerHTML=`<p class="sub">Savol ${qi+1}/${qs.length} · Ball: ${sc}</p><div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><h3>${q[0]}</h3>`;
+ const ex=el('div');let ans=false;
+ q[1].forEach((t,i)=>{const o=el('button','opt','<b>'+'ABCD'[i]+')</b> '+t);o.onclick=()=>{
+  if(ans)return;ans=true;const ok=i===q[2];
+  o.classList.add(ok?'ok':'bad');if(!ok){b.querySelectorAll('.opt')[q[2]].classList.add('ok');if(!wr.includes(qs[qi]))wr.push(qs[qi]);}else sc++;
+  ex.innerHTML=`<div class="exp"><b>${ok?'To‘g‘ri!':'Noto‘g‘ri.'}</b> ${q[3]}</div>`;
+  const n=el('button','btn',qi===qs.length-1?'Yakunlash':'Keyingi');n.onclick=()=>{qi++;showQ();};ex.append(n);};b.append(o);});
+ b.append(ex);
+}
+startQuiz(Q.map((_,i)=>i));
+(function(){const bx=$('#qsel');const d=()=>{bx.innerHTML='';[['1-test: mantiqiy amallar',1],['2-test: shartlar, sxemalar, so‘rovlar',2]].forEach(([t,n])=>{const b=el('button','ghost'+(qset===n?' on':''),t);b.onclick=()=>{qset=n;d();startQuiz(QQ().map((_,i)=>i));};bx.append(b);});};d();})();
+/* ---------- amaliy topshiriqlar ---------- */
+const T={
+ 'Oson':[
+  ['1 ∧ 0 = ?','0','AND faqat 1∧1 da 1 beradi.'],
+  ['¬0 = ?','1','Inkor qiymatni teskarisiga aylantiradi.'],
+  ['1 ∨ 0 = ?','1','OR da bittasi 1 bo‘lsa yetadi.'],
+  ['XOR jadvali: A,B = 00,01,10,11 uchun natijalarni ketma-ket yozing (4 raqam).','0110','XOR qiymatlar har xil bo‘lsa 1.']],
+ 'O‘rta':[
+  ['A=1, B=0. (A∨B)∧¬B = ?','1','(1)∧(1)=1.'],
+  ['A=0, B=1. A⇒B = ?','1','0⇒ning natijasi doim 1.'],
+  ['Implikatsiya A⇒B jadvali: 00,01,10,11 uchun natijalar (4 raqam).','1101','Faqat 10 da yolg‘on.'],
+  ['NAND jadvali: 00,01,10,11 uchun natijalar (4 raqam).','1110','NAND = AND ning inkori.']],
+ 'Murakkab':[
+  ['A=1,B=0,C=1. ¬A∨B∧C = ?','0','∧ birinchi: 0∧1=0; ¬A=0; 0∨0=0.'],
+  ['Sxema: G1=AND(A,B), G2=NOT(C), F=OR(G1,G2). A=1,B=1,C=1. F=?','1','G1=1, G2=0, F=1.'],
+  ['A=1,B=1,C=0. (A⇒B)⇔C = ?','0','A⇒B=1, C=0, 1⇔0=0.'],
+  ['A=0,B=0,C=0. ¬(A∨B)∧¬C ⇔ 1 = ?','1','¬0∧¬0=1, 1⇔1=1.']]
+};
+const lv=$('#lvls');let cur='Oson';
+function drawTasks(){
+ lv.innerHTML='';Object.keys(T).forEach(k=>{const b=el('button','ghost'+(k===cur?' on':''),k);b.onclick=()=>{cur=k;drawTasks();};lv.append(b);});
+ const box=$('#task');box.innerHTML='';
+ T[cur].forEach((t,i)=>{
+  const id=cur+i,d=S.tasks.includes(id);
+  const c=el('div','card',`<p><b>${i+1}.</b> ${t[0]}</p>`);const r=el('div','row');
+  const inpt=el('input');inpt.placeholder='Javob';inpt.inputMode='numeric';const bt=el('button','btn','Tekshirish');const fb=el('div','exp');fb.hidden=!d;if(d)fb.innerHTML='Bajarilgan ✓ '+t[2];
+  bt.onclick=()=>{const ok=inpt.value.trim()===t[1];fb.hidden=false;fb.innerHTML=(ok?'<b class="t1">To‘g‘ri!</b> ':'<b class="t0">Noto‘g‘ri.</b> ')+t[2]+(ok?'':` Javob: ${t[1]}`);
+   if(ok&&!S.tasks.includes(id)){S.tasks.push(id);save();stats();}};
+  r.append(inpt,bt);c.append(r,fb);box.append(c);});
+}
+drawTasks();
+/* ---------- natijalar ---------- */
+function stats(){
+ const p=prog(),tot=Object.values(T).flat().length;
+ const mastery=Math.round((S.done.length/16*40)+((S.quiz.best+S.quiz2.best)/2*0.4)+(S.tasks.length/tot*20));
+ $('#stats').innerHTML=`<table><tr><th>Ko‘rsatkich</th><th>Qiymat</th></tr>
+ <tr><td>O‘tilgan mavzular</td><td>${S.done.length}/16</td></tr>
+ <tr><td>1-test: oxirgi / eng yaxshi</td><td>${S.quiz.last}% / ${S.quiz.best}%</td></tr><tr><td>2-test: oxirgi / eng yaxshi</td><td>${S.quiz2.last}% / ${S.quiz2.best}%</td></tr><tr><td>Test urinishlari</td><td>${S.quiz.tries+S.quiz2.tries}</td></tr>
+ <tr><td>Tugallangan topshiriqlar</td><td>${S.tasks.length}/${tot}</td></tr>
+ <tr><td>Umumiy ball</td><td>${S.done.length*5+S.quiz.best+S.quiz2.best+S.tasks.length*10}</td></tr>
+ <tr><td>O‘zlashtirish foizi</td><td>${mastery}%</td></tr></table><div class="bar"><i style="width:${mastery}%"></i></div>`;
+}
+$('#wipe').onclick=()=>{if(confirm('Barcha natija o‘chirilsinmi?')){S={done:[],quiz:{best:0,last:0,tries:0,wrong:[]},quiz2:{best:0,last:0,tries:0,wrong:[]},tasks:[]};save();location.reload();}};
+stats();
+/* ---------- offline ---------- */
+const net=$('#net'),chk=()=>net.classList.toggle('show',!navigator.onLine);
+addEventListener('online',chk);addEventListener('offline',chk);chk();
+if('serviceWorker' in navigator)addEventListener('load',()=>{
+ navigator.serviceWorker.register('sw.js').then(r=>{
+  r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){$('#upd').hidden=false;$('#updBtn').onclick=()=>location.reload();}});});
+ }).catch(()=>{});
+});
+</script>
+</body>
+</html>
